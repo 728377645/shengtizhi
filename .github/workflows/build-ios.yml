@@ -34,12 +34,31 @@ jobs:
       - name: 生成 Xcode 工程
         run: npx tauri ios init
 
-      - name: 构建 IPA（ad-hoc 签名，无需开发者账号）
-        run: npx tauri ios build --export-method ad-hoc
+      - name: 构建 .app（免签名，CODE_SIGNING_ALLOWED=NO）
+        run: |
+          cd src-tauri/gen/apple
+          PROJ=$(ls -d *.xcodeproj | head -1)
+          SCHEME=$(xcodebuild -list -project "$PROJ" | awk '/Schemes:/{f=1;next} f && NF{print $1; exit}')
+          echo "PROJ=$PROJ SCHEME=$SCHEME"
+          xcodebuild -project "$PROJ" -scheme "$SCHEME" \
+            -configuration Release -sdk iphoneos \
+            -derivedDataPath ../../../build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            -allowProvisioningUpdates
+          ls -la ../../../build/DerivedData/Build/Products/Release-iphoneos/
+
+      - name: 打包未签名 IPA（供 Sideloadly / AltStore 自签侧载）
+        run: |
+          APP=$(ls -d src-tauri/build/DerivedData/Build/Products/Release-iphoneos/*.app | head -1)
+          echo "APP=$APP"
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          cd Payload && zip -r ../shengtizhi-unsigned.ipa .
+          cd .. && ls -la shengtizhi-unsigned.ipa
 
       - name: 上传 IPA
         uses: actions/upload-artifact@v4
         with:
           name: shengtizhi-ipa
-          path: src-tauri/gen/apple/build/arm64/*.ipa
+          path: shengtizhi-unsigned.ipa
           if-no-files-found: error
