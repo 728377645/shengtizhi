@@ -1,0 +1,45 @@
+name: 打包 iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-ipa:
+    runs-on: macos-14
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 安装 Rust（含 iOS 目标）
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios
+
+      - name: 安装 iOS 工具链
+        run: |
+          brew install xcodegen
+          gem install cocoapods --no-document
+
+      - name: 安装前端依赖
+        run: npm install
+
+      - name: 生成 Xcode 工程
+        run: npx tauri ios init
+
+      - name: 构建 IPA（ad-hoc 签名，无需开发者账号）
+        run: npx tauri ios build --export-method ad-hoc
+
+      - name: 上传 IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: shengtizhi-ipa
+          path: src-tauri/gen/apple/build/arm64/*.ipa
+          if-no-files-found: error

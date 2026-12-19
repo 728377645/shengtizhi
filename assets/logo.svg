@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4B6D64"/>
+      <stop offset="1" stop-color="#2C443E"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF9F3"/>
+      <stop offset="1" stop-color="#EDE7D9"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#g)"/>
+  <circle cx="512" cy="470" r="350" fill="#F6F3EC" opacity="0.05"/>
+  <circle cx="512" cy="470" r="290" fill="none" stroke="#F6F3EC" stroke-opacity="0.10" stroke-width="3"/>
+
+  <!-- 头 -->
+  <circle cx="512" cy="292" r="56" fill="none" stroke="#F6F3EC" stroke-width="20"/>
+
+  <!-- 肩 -->
+  <path d="M466 384 Q512 364 558 384" fill="none" stroke="#F6F3EC" stroke-width="20" stroke-linecap="round"/>
+
+  <!-- 身体：一条流畅的 S 形线 -->
+  <path d="M512 372 C 450 404 450 482 512 540 C 574 598 574 646 512 678"
+        fill="none" stroke="#F6F3EC" stroke-width="24" stroke-linecap="round"/>
+
+  <!-- 测量带 -->
+  <path d="M436 466 H588" stroke="#F6F3EC" stroke-width="10" stroke-linecap="round" opacity="0.9"/>
+  <path d="M468 442 V490 M556 442 V490" stroke="#F6F3EC" stroke-width="8" stroke-linecap="round" opacity="0.55"/>
+  <circle cx="512" cy="466" r="16" fill="#C8774C"/>
+
+  <!-- 打开的身体志：书页 -->
+  <path d="M512 704 C 452 672 380 668 320 684 L320 746 C 380 730 452 734 512 766 Z" fill="url(#paper)"/>
+  <path d="M512 704 C 572 672 644 668 704 684 L704 746 C 644 730 572 734 512 766 Z" fill="url(#paper)" opacity="0.82"/>
+  <path d="M512 704 V766" stroke="#2C443E" stroke-width="9" stroke-linecap="round"/>
+  <path d="M356 704 C 412 694 462 702 492 716 M532 716 C 562 702 612 694 668 704"
+        stroke="#B7AC98" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.7"/>
+</svg>
