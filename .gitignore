@@ -3,3 +3,4 @@ src-tauri/target/
 build*.log
 *.log
 .DS_Store
+dist-ipa/
